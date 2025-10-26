@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "name": "YouTube Transcript to PDF",
+  "version": "1.0",
+  "description": "Download YouTube video transcripts as beautiful PDFs.",
+  "permissions": ["activeTab", "scripting", "downloads"],
+  "host_permissions": [
+    "*://*.youtube.com/*",
+    "*://youtubetranscriptapi.vercel.app/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": "icons/icon1.png"
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://*.youtube.com/*"],
+      "js": ["content.js"]
+    }
+  ]
+}
